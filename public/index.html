@@ -376,7 +376,26 @@ button:focus-visible {
     }
 }
 
-</style>
+.bot {
+    position: relative;
+    margin-left: 60px;
+    max-width: calc(85% - 60px);
+}
+
+.bot::before {
+    content: "";
+    position: absolute;
+    left: -60px;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: url("avatar.png") center / cover no-repeat;
+}
+
+.logo-icon {
+    object-fit: cover;
+}</style>
 </head>
 
 <body>
@@ -386,7 +405,7 @@ button:focus-visible {
     <aside class="sidebar">
 
         <div class="logo">
-            <div class="logo-icon">🎓</div>
+         <img class="logo-icon" src="avatar.png" alt="COLLEGE AI">
             <div>
                 <strong>COLLEGE AI</strong>
                 <small>Индерский колледж</small>
