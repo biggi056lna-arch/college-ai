@@ -1,0 +1,29 @@
+import express from "express";
+import cors from "cors";
+import rateLimit from "express-rate-limit";
+import { GoogleGenAI } from "@google/genai";
+
+const app=express(), PORT=process.env.PORT||3000;
+if(!process.env.GEMINI_API_KEY){console.error("Set GEMINI_API_KEY in Render Environment");process.exit(1);}
+const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY});
+const origins=(process.env.FRONTEND_URL||"*").split(",").map(x=>x.trim());
+app.use(cors({origin:(origin,cb)=>!origin||origins.includes("*")||origins.includes(origin)?cb(null,true):cb(new Error("CORS origin blocked"))}));
+app.use(express.json({limit:"20kb"}));
+app.use("/api/",rateLimit({windowMs:60000,limit:20,standardHeaders:"draft-7",legacyHeaders:false}));
+app.get("/",(_req,res)=>res.send("COLLEGE AI API is running"));
+app.get("/health",(_req,res)=>res.json({ok:true}));
+app.post("/api/chat",async(req,res)=>{
+ try{
+  const message=typeof req.body?.message==="string"?req.body.message.trim():"";
+  if(!message||message.length>1500)return res.status(400).json({error:"Вопрос должен быть от 1 до 1500 символов."});
+  const hist=Array.isArray(req.body.history)?req.body.history.slice(-8):[];
+  const context=hist.filter(x=>x&&["user","assistant"].includes(x.role)&&typeof x.text==="string").map(x=>(x.role==="user"?"Студент: ":"Ассистент: ")+x.text.slice(0,1200)).join("\n");
+  const prompt=`Ты — цифровой помощник колледжа. Отвечай дружелюбно, ясно и кратко на языке вопроса: русском или казахском.
+Если не знаешь точного ответа о конкретном колледже, не выдумывай расписание, даты, оценки, телефоны, цены, правила и документы. Посоветуй уточнить у куратора или в учебной части.
+Не проси пароли, ИИН, номера документов и лишние персональные данные. Не утверждай, что имеешь доступ к электронному журналу или внутренним системам.
+История диалога:\n${context||"Нет"}\nНовый вопрос студента: ${message}`;
+  const result=await ai.models.generateContent({model:process.env.GEMINI_MODEL||"gemini-3.8-flash",contents:prompt});
+  res.json({reply:result.text||"Не получилось сформировать ответ. Попробуйте ещё раз."});
+ }catch(e){console.error("Gemini error:",e?.message||e);res.status(500).json({error:"ИИ временно недоступен. Проверь API-ключ и квоту."});}
+});
+app.listen(PORT,"0.0.0.0",()=>console.log("COLLEGE AI backend listening on "+PORT));
