@@ -2,7 +2,12 @@ import express from "express";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
 import { GoogleGenAI } from "@google/genai";
+import { readFileSync } from "node:fs";
 
+const collegeInfo = readFileSync(
+    new URL("./college-info.txt", import.meta.url),
+    "utf8"
+);
 const app=express(), PORT=process.env.PORT||3000;
 if(!process.env.GEMINI_API_KEY){console.error("Set GEMINI_API_KEY in Render Environment");process.exit(1);}
 const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY});
@@ -21,6 +26,13 @@ app.post("/api/chat",async(req,res)=>{
   const prompt=`Ты — цифровой помощник колледжа. Отвечай дружелюбно, ясно и кратко на языке вопроса: русском или казахском.
 Если не знаешь точного ответа о конкретном колледже, не выдумывай расписание, даты, оценки, телефоны, цены, правила и документы. Посоветуй уточнить у куратора или в учебной части.
 Не проси пароли, ИИН, номера документов и лишние персональные данные. Не утверждай, что имеешь доступ к электронному журналу или внутренним системам.
+Используй базу знаний Индерского колледжа.
+Не придумывай отсутствующие сведения.
+Отвечай на языке пользователя.
+Не выдавай устаревшие данные за актуальные.
+
+База знаний колледжа:
+${collegeInfo}
 История диалога:\n${context||"Нет"}\nНовый вопрос студента: ${message}`;
   const result=await ai.models.generateContent({model:process.env.GEMINI_MODEL||"gemini-3.8-flash",contents:prompt});
   res.json({reply:result.text||"Не получилось сформировать ответ. Попробуйте ещё раз."});
