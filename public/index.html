@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101126">
-<title>COLLEGE AI — ИИ-помощник колледжа</title>
+<title>COLLEGE AI</title>
 
 <style>
 * {
@@ -17,276 +16,194 @@
 
 body {
     margin: 0;
-    min-height: 100vh;
-    font-family: 'Segoe UI', Arial, sans-serif;
     color: #f5f5ff;
-    background:
-        radial-gradient(ellipse at 8% 15%, #39216f 0%, transparent 45%),
-        radial-gradient(ellipse at 95% 85%, #163b85 0%, transparent 45%),
-        #0c0e20;
-    background-attachment: fixed;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #10111e;
 }
 
-header {
-    padding: 18px 6%;
+.layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* Боковое меню */
+
+.sidebar {
+    background: #181927;
+    border-right: 1px solid #ffffff0d;
+    padding: 25px 16px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: rgba(14, 16, 38, 0.7);
-    border-bottom: 1px solid rgba(255,255,255,0.09);
-    backdrop-filter: blur(20px);
+    flex-direction: column;
+    overflow-y: auto;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 12px;
+    margin: 0 5px 36px;
 }
 
 .logo-icon {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #8b5cf6, #4361ee);
+    border-radius: 15px;
     display: grid;
     place-items: center;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #a855f7, #4169ff);
-    box-shadow: 0 4px 25px #7047ff55;
-    font-size: 23px;
+    font-size: 24px;
+    box-shadow: 0 5px 25px #7357ff33;
 }
 
-.logo-name {
-    font-weight: 800;
+.logo strong {
+    font-size: 19px;
     letter-spacing: 1px;
+}
+
+.logo small {
+    display: block;
+    color: #9697ad;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.menu-title {
+    color: #9293ac;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 0 12px 12px;
+}
+
+.quick {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.quick button {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #d0d0e7;
+    text-align: left;
+    font-size: 14px;
+    padding: 15px 13px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quick button:hover {
+    color: white;
+    background: #7860ff19;
+    border-color: #7860ff33;
+}
+
+.menu-icon {
+    display: inline-block;
+    width: 32px;
     font-size: 17px;
 }
 
-.logo-subtitle {
-    color: #aaaac8;
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 18px 8px 0;
+    color: #9293ac;
     font-size: 12px;
-    margin-top: 3px;
+    line-height: 1.7;
 }
 
-.languages {
-    color: #b9b9da;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-main {
-    max-width: 1000px;
-    margin: 32px auto;
-    padding: 0 18px;
-}
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    padding: 30px;
-    border-radius: 24px;
-    background: linear-gradient(120deg, #342568, #253995);
-    border: 1px solid #ffffff20;
-    box-shadow: 0 12px 40px #00000025;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    right: -70px;
-    top: -95px;
-    background: #9d69ff;
-    filter: blur(85px);
-    opacity: 0.4;
-    pointer-events: none;
-}
-
-.hero h1 {
-    position: relative;
-    z-index: 1;
-    margin: 0 0 12px;
-    font-size: clamp(25px, 4vw, 35px);
-    font-weight: 800;
-}
-
-.hero p {
-    position: relative;
-    z-index: 1;
-    max-width: 680px;
-    margin: 0;
-    line-height: 1.6;
-    color: #dedbff;
-    font-size: 15px;
-}
+/* Основная область */
 
 .chat {
-    margin-top: 22px;
-    background: rgba(22, 25, 49, 0.83);
-    backdrop-filter: blur(24px);
-    border: 1px solid #ffffff17;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 20px 65px #00000040;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #292047 0%,
+            transparent 55%
+        ),
+        #10111e;
 }
 
 .head {
+    padding: 19px 28px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 13px;
-    padding: 17px 20px;
-    border-bottom: 1px solid #ffffff12;
+    gap: 10px;
+    border-bottom: 1px solid #ffffff0d;
+    background: #10111e80;
+    backdrop-filter: blur(20px);
 }
 
-.avatar {
-    display: grid;
-    place-items: center;
-    width: 43px;
-    height: 43px;
-    border-radius: 15px;
-    background: linear-gradient(135deg, #a855f7, #4169ff);
-    font-size: 23px;
+.head h2 {
+    font-size: 18px;
+    margin: 0;
 }
 
-.head-title {
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.head-subtitle {
+.head small {
+    display: block;
+    color: #9495b0;
+    margin-top: 5px;
     font-size: 12px;
-    color: #aaaac9;
-    margin-top: 4px;
 }
+
+.language {
+    font-size: 12px;
+    color: #c4b5fd;
+    background: #8b5cf614;
+    border: 1px solid #8b5cf630;
+    border-radius: 9px;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+/* Сообщения */
 
 .messages {
-    height: 390px;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 22px;
+    padding: 35px max(24px, calc((100% - 850px) / 2));
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 22px;
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: #6353a3 transparent;
+    scrollbar-color: #49445f transparent;
 }
 
 .msg {
-    padding: 14px 17px;
     max-width: 85%;
+    padding: 16px 20px;
+    border-radius: 19px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    border-radius: 18px;
-    font-size: 15px;
     line-height: 1.65;
+    font-size: 15px;
     animation: appear 0.25s ease-out;
 }
 
 .bot {
     align-self: flex-start;
-    background: #ffffff0b;
-    border: 1px solid #ffffff13;
-    border-bottom-left-radius: 5px;
-    color: #edeeff;
+    background: #242536;
+    border: 1px solid #ffffff0b;
+    border-top-left-radius: 4px;
 }
 
 .user {
     align-self: flex-end;
-    background: linear-gradient(135deg, #8b46e6, #485dff);
-    border-bottom-right-radius: 5px;
+    background: linear-gradient(135deg, #8155e9, #465ef0);
+    border-top-right-radius: 4px;
     color: white;
-    box-shadow: 0 4px 18px #7145ff25;
-}
-
-.quick {
-    padding: 10px 18px 17px;
-    display: flex;
-    gap: 9px;
-    flex-wrap: wrap;
-}
-
-.quick button {
-    padding: 10px 15px;
-    border: 1px solid #ffffff18;
-    border-radius: 14px;
-    background: #ffffff08;
-    color: #dcdafa;
-    cursor: pointer;
-    font-size: 13px;
-    transition: 0.2s;
-}
-
-.quick button:hover {
-    background: #8154ff25;
-    border-color: #a78bfa;
-    transform: translateY(-2px);
-}
-
-.composer {
-    display: flex;
-    gap: 10px;
-    padding: 16px 18px;
-    border-top: 1px solid #ffffff12;
-    background: #0b0d2025;
-}
-
-.composer input {
-    flex: 1;
-    min-width: 0;
-    padding: 15px;
-    border: 1px solid #ffffff1e;
-    border-radius: 14px;
-    background: #0b0e25;
-    color: white;
-    font-size: 16px;
-    outline: none;
-    transition: 0.2s;
-}
-
-.composer input::placeholder {
-    color: #8585a8;
-}
-
-.composer input:focus {
-    border-color: #a78bfa;
-    box-shadow: 0 0 0 3px #a78bfa20;
-}
-
-.composer button {
-    padding: 0 22px;
-    min-height: 50px;
-    border: 0;
-    border-radius: 14px;
-    color: white;
-    background: linear-gradient(135deg, #a855f7, #4169ff);
-    box-shadow: 0 4px 20px #7745ff35;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.composer button:hover:not(:disabled) {
-    filter: brightness(1.15);
-    transform: translateY(-1px);
-}
-
-.composer button:disabled {
-    opacity: 0.5;
-    cursor: wait;
-}
-
-button:focus-visible {
-    outline: 2px solid #c4b5fd;
-    outline-offset: 3px;
-}
-
-footer {
-    color: #9596b4;
-    font-size: 12px;
-    text-align: center;
-    line-height: 1.6;
-    padding: 16px 5px;
 }
 
 @keyframes appear {
@@ -294,147 +211,289 @@ footer {
         opacity: 0;
         transform: translateY(8px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@media (max-width: 600px) {
-    header {
-        padding: 14px;
+/* Поле ввода */
+
+.bottom {
+    padding: 14px 24px 17px;
+    background: #10111e;
+}
+
+.composer {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px;
+    background: #222334;
+    border: 1px solid #ffffff18;
+    border-radius: 19px;
+    transition: 0.2s;
+}
+
+.composer:focus-within {
+    border-color: #9970ff;
+    box-shadow: 0 0 0 3px #9970ff17;
+}
+
+.composer input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: white;
+    border: none;
+    outline: none;
+    padding: 14px 12px;
+    font-size: 16px;
+}
+
+.composer input::placeholder {
+    color: #9091aa;
+}
+
+.composer button {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 13px;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #9b63fa, #5265ff);
+    transition: 0.2s;
+}
+
+.composer button:hover {
+    filter: brightness(1.15);
+}
+
+.composer button:disabled {
+    opacity: 0.4;
+    cursor: wait;
+}
+
+button:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 2px;
+}
+
+.disclaimer {
+    max-width: 850px;
+    margin: 12px auto 0;
+    color: #9091a5;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Телефон */
+
+@media (max-width: 700px) {
+
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
     }
 
-    main {
-        margin: 16px auto;
-        padding: 0 12px;
+    .sidebar {
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid #ffffff10;
     }
 
-    .hero {
-        padding: 22px;
+    .logo {
+        margin: 0 0 12px;
+    }
+
+    .logo-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 19px;
+    }
+
+    .logo strong {
+        font-size: 16px;
+    }
+
+    .menu-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .quick {
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .quick button {
+        white-space: nowrap;
+        width: auto;
+        padding: 9px 12px;
+        background: #ffffff08;
+        font-size: 12px;
+    }
+
+    .menu-icon {
+        width: auto;
+        font-size: 13px;
+        margin-right: 4px;
+    }
+
+    .head {
+        padding: 13px 16px;
     }
 
     .messages {
-        height: 48vh;
-        min-height: 250px;
-        padding: 14px;
+        padding: 18px 13px;
+        gap: 15px;
     }
 
     .msg {
         max-width: 92%;
+        padding: 12px 16px;
         font-size: 14px;
     }
 
-    .composer {
-        padding: 12px;
-        gap: 7px;
-    }
-
-    .composer button {
-        padding: 0 13px;
-    }
-
-    .quick {
+    .bottom {
         padding: 10px 12px;
-    }
-
-    .quick button {
-        padding: 8px 10px;
-        font-size: 12px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    * {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">
-        <div class="logo-icon">🎓</div>
-        <div>
-            <div class="logo-name">COLLEGE AI</div>
-            <div class="logo-subtitle">Индерский колледж</div>
-        </div>
-    </div>
+<div class="layout">
 
-    <div class="languages">RU · KZ</div>
-</header>
+    <aside class="sidebar">
 
-<main>
-
-    <section class="hero">
-        <h1>Твой умный помощник ✨</h1>
-        <p>
-            Задавай вопросы об учёбе, поступлении, расписании,
-            документах и студенческой жизни.
-            Общайся на русском и казахском языках.
-        </p>
-    </section>
-
-    <section class="chat">
-
-        <div class="head">
-            <div class="avatar">🤖</div>
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
             <div>
-                <div class="head-title">College AI</div>
-                <div class="head-subtitle">ИИ-ассистент колледжа</div>
+                <strong>COLLEGE AI</strong>
+                <small>Индерский колледж</small>
             </div>
         </div>
 
-        <div class="messages" id="messages" role="log" aria-live="polite">
-            <div class="msg bot">Привет! 👋 Я — твой ИИ-помощник колледжа.
+        <div class="menu-title">РАЗДЕЛЫ КОЛЛЕДЖА</div>
 
-Чем могу помочь сегодня?</div>
-        </div>
+        <nav class="quick">
 
-        <div class="quick">
             <button type="button" data-q="Как узнать расписание занятий?">
-                📅 Расписание
+                <span class="menu-icon">📅</span>
+                Расписание
             </button>
 
             <button type="button" data-q="Какие документы нужны для поступления?">
-                📄 Поступление
+                <span class="menu-icon">🎓</span>
+                Поступление
             </button>
 
             <button type="button" data-q="Где посмотреть оценки?">
-                📝 Оценки
+                <span class="menu-icon">📝</span>
+                Оценки
             </button>
 
             <button type="button" data-q="Как оформить справку?">
-                📋 Справка
+                <span class="menu-icon">📋</span>
+                Справки
             </button>
+
+            <button type="button" data-q="Как узнать информацию о стипендии?">
+                <span class="menu-icon">💳</span>
+                Стипендия
+            </button>
+
+            <button type="button" data-q="Расскажи о студенческой жизни колледжа">
+                <span class="menu-icon">👥</span>
+                Студенческая жизнь
+            </button>
+
+            <button type="button" data-q="Как связаться с учебной частью колледжа?">
+                <span class="menu-icon">☎️</span>
+                Контакты
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong>COLLEGE AI</strong><br>
+            Цифровой помощник колледжа<br>
+            Русский / Қазақша
         </div>
 
-        <form class="composer" id="form">
-            <input
-                id="question"
-                maxlength="1500"
-                placeholder="Задай свой вопрос..."
-                aria-label="Ваш вопрос"
-                autocomplete="off"
-            >
-            <button id="send" type="submit">
-                Отправить ➤
-            </button>
-        </form>
+    </aside>
 
-    </section>
+    <main class="chat">
 
-    <footer>
-        ИИ может ошибаться. Не отправляйте пароли, ИИН и личные данные.
-        Проверяйте важную информацию у куратора.
-        <p>© 2026 COLLEGE AI · Индерский колледж</p>
-    </footer>
+        <header class="head">
+            <div>
+                <h2>ИИ-ассистент</h2>
+                <small>Помощник по учебным вопросам</small>
+            </div>
 
-</main>
+            <div class="language">RU / KZ</div>
+        </header>
+
+        <div class="messages" id="messages" role="log" aria-live="polite">
+
+            <div class="msg bot">Привет! 👋
+
+Я — COLLEGE AI, цифровой помощник Индерского колледжа.
+
+Задай мне вопрос или выбери нужный раздел в меню.</div>
+
+        </div>
+
+        <div class="bottom">
+
+            <form class="composer" id="form">
+
+                <input
+                    id="question"
+                    maxlength="1500"
+                    placeholder="Напишите сообщение..."
+                    autocomplete="off"
+                    aria-label="Ваш вопрос"
+                >
+
+                <button
+                    id="send"
+                    type="submit"
+                    aria-label="Отправить сообщение"
+                >➤</button>
+
+            </form>
+
+            <p class="disclaimer">
+                ИИ может ошибаться. Не отправляйте пароли,
+                ИИН и личные данные. Проверяйте важную
+                информацию у куратора.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
 
 <script src="app.js"></script>
 
