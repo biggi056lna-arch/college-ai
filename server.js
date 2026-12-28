@@ -10,7 +10,7 @@ const origins=(process.env.FRONTEND_URL||"*").split(",").map(x=>x.trim());
 app.use(cors({origin:(origin,cb)=>!origin||origins.includes("*")||origins.includes(origin)?cb(null,true):cb(new Error("CORS origin blocked"))}));
 app.use(express.json({limit:"20kb"}));
 app.use("/api/",rateLimit({windowMs:60000,limit:20,standardHeaders:"draft-7",legacyHeaders:false}));
-app.get("/",(_req,res)=>res.send("COLLEGE AI API is running"));
+app.use(express.static("public"));
 app.get("/health",(_req,res)=>res.json({ok:true}));
 app.post("/api/chat",async(req,res)=>{
  try{
