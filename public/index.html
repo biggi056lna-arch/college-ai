@@ -3,477 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10111e">
 <title>COLLEGE AI</title>
-
+<link rel="icon" href="avatar.png">
 <style>
-* {
-    box-sizing: border-box;
-}
-
-:root {
-    color-scheme: dark;
-}
-
-body {
-    margin: 0;
-    color: #f5f5ff;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #10111e;
-}
-
-.layout {
-    display: grid;
-    grid-template-columns: 270px minmax(0, 1fr);
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-}
-
-/* Боковое меню */
-
-.sidebar {
-    background: #181927;
-    border-right: 1px solid #ffffff0d;
-    padding: 25px 16px;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 5px 36px;
-}
-
-.logo-icon {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    background: linear-gradient(135deg, #8b5cf6, #4361ee);
-    border-radius: 15px;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-    box-shadow: 0 5px 25px #7357ff33;
-}
-
-.logo strong {
-    font-size: 19px;
-    letter-spacing: 1px;
-}
-
-.logo small {
-    display: block;
-    color: #9697ad;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.menu-title {
-    color: #9293ac;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    margin: 0 12px 12px;
-}
-
-.quick {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.quick button {
-    width: 100%;
-    background: transparent;
-    border: 1px solid transparent;
-    color: #d0d0e7;
-    text-align: left;
-    font-size: 14px;
-    padding: 15px 13px;
-    border-radius: 11px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.quick button:hover {
-    color: white;
-    background: #7860ff19;
-    border-color: #7860ff33;
-}
-
-.menu-icon {
-    display: inline-block;
-    width: 32px;
-    font-size: 17px;
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-    padding: 18px 8px 0;
-    color: #9293ac;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-/* Основная область */
-
-.chat {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            #292047 0%,
-            transparent 55%
-        ),
-        #10111e;
-}
-
-.head {
-    padding: 19px 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid #ffffff0d;
-    background: #10111e80;
-    backdrop-filter: blur(20px);
-}
-
-.head h2 {
-    font-size: 18px;
-    margin: 0;
-}
-
-.head small {
-    display: block;
-    color: #9495b0;
-    margin-top: 5px;
-    font-size: 12px;
-}
-
-.language {
-    font-size: 12px;
-    color: #c4b5fd;
-    background: #8b5cf614;
-    border: 1px solid #8b5cf630;
-    border-radius: 9px;
-    padding: 8px 12px;
-    white-space: nowrap;
-}
-
-/* Сообщения */
-
-.messages {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 35px max(24px, calc((100% - 850px) / 2));
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: #49445f transparent;
-}
-
-.msg {
-    max-width: 85%;
-    padding: 16px 20px;
-    border-radius: 19px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    line-height: 1.65;
-    font-size: 15px;
-    animation: appear 0.25s ease-out;
-}
-
-.bot {
-    align-self: flex-start;
-    background: #242536;
-    border: 1px solid #ffffff0b;
-    border-top-left-radius: 4px;
-}
-
-.user {
-    align-self: flex-end;
-    background: linear-gradient(135deg, #8155e9, #465ef0);
-    border-top-right-radius: 4px;
-    color: white;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Поле ввода */
-
-.bottom {
-    padding: 14px 24px 17px;
-    background: #10111e;
-}
-
-.composer {
-    max-width: 850px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 9px;
-    background: #222334;
-    border: 1px solid #ffffff18;
-    border-radius: 19px;
-    transition: 0.2s;
-}
-
-.composer:focus-within {
-    border-color: #9970ff;
-    box-shadow: 0 0 0 3px #9970ff17;
-}
-
-.composer input {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    color: white;
-    border: none;
-    outline: none;
-    padding: 14px 12px;
-    font-size: 16px;
-}
-
-.composer input::placeholder {
-    color: #9091aa;
-}
-
-.composer button {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    border: none;
-    border-radius: 13px;
-    color: white;
-    font-size: 22px;
-    cursor: pointer;
-    background: linear-gradient(135deg, #9b63fa, #5265ff);
-    transition: 0.2s;
-}
-
-.composer button:hover {
-    filter: brightness(1.15);
-}
-
-.composer button:disabled {
-    opacity: 0.4;
-    cursor: wait;
-}
-
-button:focus-visible {
-    outline: 2px solid #c4b5fd;
-    outline-offset: 2px;
-}
-
-.disclaimer {
-    max-width: 850px;
-    margin: 12px auto 0;
-    color: #9091a5;
-    text-align: center;
-    font-size: 11px;
-    line-height: 1.5;
-}
-
-/* Телефон */
-
-@media (max-width: 700px) {
-
-    .layout {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr);
-    }
-
-    .sidebar {
-        padding: 12px;
-        border-right: none;
-        border-bottom: 1px solid #ffffff10;
-    }
-
-    .logo {
-        margin: 0 0 12px;
-    }
-
-    .logo-icon {
-        width: 37px;
-        height: 37px;
-        font-size: 19px;
-    }
-
-    .logo strong {
-        font-size: 16px;
-    }
-
-    .menu-title,
-    .sidebar-bottom {
-        display: none;
-    }
-
-    .quick {
-        flex-direction: row;
-        overflow-x: auto;
-        scrollbar-width: thin;
-    }
-
-    .quick button {
-        white-space: nowrap;
-        width: auto;
-        padding: 9px 12px;
-        background: #ffffff08;
-        font-size: 12px;
-    }
-
-    .menu-icon {
-        width: auto;
-        font-size: 13px;
-        margin-right: 4px;
-    }
-
-    .head {
-        padding: 13px 16px;
-    }
-
-    .messages {
-        padding: 18px 13px;
-        gap: 15px;
-    }
-
-    .msg {
-        max-width: 92%;
-        padding: 12px 16px;
-        font-size: 14px;
-    }
-
-    .bottom {
-        padding: 10px 12px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-.bot {
-    position: relative;
-    margin-left: 60px;
-    max-width: calc(85% - 60px);
-}
-
-.bot::before {
-    content: "";
-    position: absolute;
-    left: -60px;
-    top: 0;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: url("avatar.png") center / cover no-repeat;
-}
-
-.logo-icon {
-    object-fit: cover;
-}</style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10111e;--panel:#181927;--line:#ffffff13;--muted:#a1a2bc;--accent:#a78bfa}
+body{margin:0;color:#f5f5ff;font:15px 'Segoe UI',Arial,sans-serif;background:var(--bg)}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:25px 16px 17px;display:flex;flex-direction:column;min-height:0;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;padding:0 4px}.logo-icon{width:48px;height:48px;flex-shrink:0;border-radius:15px;object-fit:cover;box-shadow:0 5px 25px #7357ff33}.logo strong{font-size:19px;letter-spacing:1px}.logo small,.head small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.primary{border:0;background:linear-gradient(135deg,#8656e9,#465ef0);border-radius:11px;padding:12px;font-weight:650}.primary:hover{filter:brightness(1.12)}
+.new-chat{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:8px}.new-chat span:first-child{font-size:22px;line-height:1}
+.history-area{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}.section-label{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);padding:0 7px}
+.history-list{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px}.history-empty{font-size:13px;color:var(--muted);padding:5px 7px;line-height:1.5}
+.history-row{display:flex;align-items:center;border:1px solid transparent;border-radius:10px;min-width:0}.history-row.active{background:#8b5cf61c;border-color:#8b5cf62c}.history-row:hover{background:#ffffff08}
+.history-open,.history-delete{border:0;background:transparent;border-radius:8px;padding:11px 9px}.history-open{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-delete{color:#b5b6ca;font-size:18px;flex-shrink:0}.history-delete:hover{color:#ff9da9;background:#ff526119}
+.account{border-top:1px solid var(--line);padding-top:15px;display:grid;gap:9px}.account-info{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.outline{border:1px solid #ffffff20;background:#ffffff07;border-radius:10px;padding:10px}.outline:hover{background:#ffffff10}
+.chat{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 0%,#292047 0%,transparent 55%),var(--bg)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 28px;border-bottom:1px solid var(--line);background:#10111e80;backdrop-filter:blur(20px)}.head h2{font-size:18px;margin:0}.head-left{display:flex;align-items:center;gap:12px;min-width:0}.mobile-menu{display:none}
+.language{display:flex;gap:3px;padding:3px;border:1px solid #8b5cf630;background:#8b5cf614;border-radius:10px}.language button{border:0;background:transparent;font-size:12px;padding:7px 10px;border-radius:7px;color:#bdb1e9}.language button.active{background:#7254cc;color:white}
+.messages{flex:1;min-height:0;overflow-y:auto;padding:35px max(24px,calc((100% - 850px)/2));display:flex;flex-direction:column;gap:22px;scrollbar-width:thin;scrollbar-color:#49445f transparent}
+.msg{max-width:85%;padding:16px 20px;border-radius:19px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:15px;animation:appear .2s ease-out}
+.bot{align-self:flex-start;position:relative;margin-left:60px;max-width:calc(85% - 60px);background:#242536;border:1px solid #ffffff0b;border-top-left-radius:4px}.bot::before{content:"";position:absolute;left:-60px;top:0;width:48px;height:48px;border-radius:14px;background:url("avatar.png") center/cover no-repeat}.user{align-self:flex-end;background:linear-gradient(135deg,#8155e9,#465ef0);border-top-right-radius:4px;color:white}
+.msg a{color:#aabfff;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.user a{color:white}.error{color:#ffb8c0}.status{font-size:12px;color:#c9b8ff;max-width:850px;margin:0 auto 8px;min-height:0}.status:empty{display:none}
+.bottom{padding:14px 24px 17px;background:var(--bg)}.composer{max-width:850px;margin:auto;display:flex;align-items:center;gap:12px;padding:9px;background:#222334;border:1px solid #ffffff18;border-radius:19px}.composer:focus-within{border-color:#9970ff;box-shadow:0 0 0 3px #9970ff17}.composer input{flex:1;min-width:0;background:transparent;color:white;border:0;outline:none;padding:14px 12px;font-size:16px}.composer input::placeholder{color:#9293ad}.composer button{width:48px;height:48px;flex-shrink:0;border:0;border-radius:13px;background:linear-gradient(135deg,#9b63fa,#5265ff);font-size:22px}
+.disclaimer{max-width:850px;margin:12px auto 0;color:var(--muted);text-align:center;font-size:11px;line-height:1.55}
+dialog{width:min(420px,calc(100% - 32px));padding:25px;border:1px solid #ffffff20;border-radius:20px;background:#202134;color:#f5f5ff;box-shadow:0 24px 90px #0008}dialog::backdrop{background:#070811bb;backdrop-filter:blur(5px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.dialog-head h2{margin:0;font-size:21px}.close{background:transparent;border:0;font-size:25px}.auth-form{display:grid;gap:13px}.auth-form label{display:grid;gap:6px;font-size:13px;color:#d9d9eb}.auth-form input{width:100%;padding:13px;border:1px solid #ffffff23;border-radius:10px;background:#111221;outline:none;color:white}.auth-form input:focus{border-color:var(--accent)}.auth-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}.text-button{background:transparent;border:0;color:#bdaaff;padding:4px 0;font-size:13px}.auth-note,.auth-status{font-size:12px;color:var(--muted);line-height:1.55;margin:0}.auth-status{color:#c9b8ff;overflow-wrap:anywhere}
+.overlay{display:none}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.layout{display:block}.chat{height:100vh;height:100dvh}.sidebar{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:10;transform:translateX(-105%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.overlay.open{display:block;position:fixed;inset:0;z-index:9;background:#0008;border:0}.mobile-menu{display:block;border:1px solid var(--line);background:#ffffff09;border-radius:9px;padding:8px 10px;font-size:18px}.head{padding:13px 14px}.head h2{font-size:16px}.messages{padding:18px 13px;gap:16px}.msg{max-width:92%;font-size:14px;padding:12px 15px}.bot{margin-left:45px;max-width:calc(95% - 45px)}.bot::before{left:-45px;width:35px;height:35px;border-radius:10px}.bottom{padding:10px 12px}.composer{gap:6px}.composer input{padding:10px 7px}.composer button{height:42px;width:42px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-
 <div class="layout">
-
-    <aside class="sidebar">
-
+    <button id="overlay" class="overlay" type="button" aria-label="Закрыть меню" hidden></button>
+    <aside id="sidebar" class="sidebar">
         <div class="logo">
-         <img class="logo-icon" src="avatar.png" alt="COLLEGE AI">
-            <div>
-                <strong>COLLEGE AI</strong>
-                <small>Индерский колледж</small>
-            </div>
+            <img class="logo-icon" src="avatar.png" alt="COLLEGE AI">
+            <div><strong>COLLEGE AI</strong><small data-i18n="college">Индерский колледж</small></div>
         </div>
-
-        <div class="sidebar-bottom">
-            <strong>COLLEGE AI</strong><br>
-            Цифровой помощник колледжа<br>
-            Русский / Қазақша
+        <button class="primary new-chat" id="newChat" type="button"><span>＋</span><span data-i18n="newChat">Новый чат</span></button>
+        <section class="history-area" aria-labelledby="historyTitle">
+            <div id="historyTitle" class="section-label" data-i18n="history">История чатов</div>
+            <div id="chatList" class="history-list"></div>
+        </section>
+        <div class="account">
+            <div id="accountInfo" class="account-info"></div>
+            <button id="authOpen" class="outline" type="button" data-i18n="login">Войти / Регистрация</button>
+            <button id="logout" class="outline" type="button" data-i18n="logout" hidden>Выйти</button>
         </div>
-
     </aside>
-
     <main class="chat">
-
         <header class="head">
-            <div>
-                <h2>ИИ-ассистент</h2>
-                <small>Помощник по учебным вопросам</small>
+            <div class="head-left">
+                <button id="menuToggle" class="mobile-menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="sidebar">☰</button>
+                <div><h2 data-i18n="assistant">ИИ-ассистент</h2><small data-i18n="subtitle">Помощник по учёбе и другим вопросам</small></div>
             </div>
-
-            <div class="language">RU / KZ</div>
+            <div class="language" aria-label="Язык интерфейса"><button type="button" id="ru" lang="ru" aria-pressed="true">RU</button><button type="button" id="kk" lang="kk" aria-pressed="false">KZ</button></div>
         </header>
-
-        <div class="messages" id="messages" role="log" aria-live="polite">
-
-            <div class="msg bot">Привет! 👋
-
-Я — COLLEGE AI, цифровой помощник Индерского колледжа.
-
-Задай мне вопрос или выбери нужный раздел в меню.</div>
-
-        </div>
-
+        <div class="messages" id="messages" role="log" aria-live="polite"></div>
         <div class="bottom">
-
+            <div id="status" class="status" role="status"></div>
             <form class="composer" id="form">
-
-                <input
-                    id="question"
-                    maxlength="1500"
-                    placeholder="Напишите сообщение..."
-                    autocomplete="off"
-                    aria-label="Ваш вопрос"
-                >
-
-                <button
-                    id="send"
-                    type="submit"
-                    aria-label="Отправить сообщение"
-                >➤</button>
-
+                <input id="question" maxlength="1500" placeholder="Напишите сообщение..." autocomplete="off" aria-label="Ваш вопрос" required>
+                <button id="send" type="submit" aria-label="Отправить сообщение">➤</button>
             </form>
-
-            <p class="disclaimer">
-                ИИ может ошибаться. Не отправляйте пароли,
-                ИИН и личные данные. Проверяйте важную
-                информацию у куратора.
-            </p>
-
+            <p class="disclaimer" data-i18n="disclaimer">ИИ может ошибаться. Не отправляйте личные данные, ИИН и пароли. Запросы обрабатываются Gemini и, при поиске, Tavily. После входа чаты сохраняются в аккаунте.</p>
         </div>
-
     </main>
-
 </div>
-
+<dialog id="authDialog" aria-labelledby="authTitle">
+    <div class="dialog-head"><h2 id="authTitle">Вход</h2><button id="authClose" class="close" type="button" aria-label="Закрыть">×</button></div>
+    <form id="authForm" class="auth-form">
+        <label id="emailLabel"><span data-i18n="email">Электронная почта</span><input id="email" type="email" autocomplete="email" required></label>
+        <label id="passwordLabel"><span data-i18n="password">Пароль</span><input id="password" type="password" minlength="8" autocomplete="current-password" required></label>
+        <p class="auth-note" id="authNote"></p>
+        <button class="primary" id="authSubmit" type="submit">Войти</button>
+        <div class="auth-links">
+            <button class="text-button" id="authSwitch" type="button">Создать аккаунт</button>
+            <button class="text-button" id="forgot" type="button" data-i18n="forgot">Забыли пароль?</button>
+        </div>
+        <p class="auth-status" id="authStatus" role="status"></p>
+    </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
-
 </body>
 </html>
