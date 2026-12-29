@@ -238,7 +238,28 @@ function applySession(session,event){
 }
 ui.form.addEventListener("submit",e=>{e.preventDefault();void ask(ui.question.value);});
 ui.newChat.addEventListener("click",newChat);
-ui.authOpen.addEventListener("click",()=>openAuth());
+ui.authOpen.addEventListener("click", async () => {
+    if (!db || busy || authBusy) return;
+
+    authBusy = true;
+    updateControls();
+
+    try {
+        const { error } = await db.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: location.origin + "/"
+            }
+        });
+
+        if (error) throw error;
+    } catch (error) {
+        setStatus(t("loginFailed") + ": " + error.message);
+    } finally {
+        authBusy = false;
+        updateControls();
+    }
+});
 ui.authClose.addEventListener("click",()=>ui.authDialog.close());
 ui.authDialog.addEventListener("close",()=>{ui.password.value="";ui.authStatus.textContent="";});
 ui.authSwitch.addEventListener("click",()=>mode(authMode==="login"?"register":"login"));
