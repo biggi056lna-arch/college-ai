@@ -1,6 +1,6 @@
 // Вставь только Project URL и публичный Publishable key из Supabase.
-const SUPABASE_URL = "ВСТАВЬ_PROJECT_URL";
-const SUPABASE_PUBLIC_KEY = "ВСТАВЬ_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://xjxvwkmhkzszvxjjlqrf.supabase.co";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_Hf6jpHftMqQC_sN5BCbsng_6Zvu4qzn";
 // Gemini и Tavily продолжают работать через существующий сервер.
 const API_URL = "/api/chat";
 
